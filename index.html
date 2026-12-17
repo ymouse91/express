@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c5cfd0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon180.png">
+<link rel="stylesheet" href="style.css">
+<title>Express Courier</title>
+<main>
+<header><h1><i>»</i> Express <em>Courier</em></h1><button id="help" aria-label="Ohje">?</button></header>
+<section id="level"><button id="prev" aria-label="Edellinen">‹</button><button id="choose"></button><button id="next" aria-label="Seuraava">›</button></section>
+<div id="yard"><div id="board"></div></div>
+<aside>
+<div id="stats"></div>
+<div id="message" aria-live="polite"></div>
+<nav>
+<button id="undo"><b>↶</b>Peru</button>
+<button id="reset"><b>⟳</b>Alusta</button>
+<button id="hint"><b>✧</b>Vihje</button>
+<button id="play"><b>▶</b>Ratkaisu</button>
+</nav>
+</aside>
+</main>
+<dialog><header><strong></strong><button id="close" aria-label="Sulje">×</button></header><article></article></dialog>
+<script src="levels.js"></script><script src="engine.js"></script><script src="app.js"></script>
+</html>
+
