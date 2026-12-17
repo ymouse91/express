@@ -46,3 +46,9 @@ button{background:#e2e8e7}
 #stats{background:#d4dddc}
 .done{background:#c9e6da}
 .active{background:var(--teal)}
+
+/* Suppress double-tap zoom across the game, including dialog scroll areas. */
+html,body,main,dialog,dialog *{touch-action:manipulation}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+main{height:var(--visible-height,100dvh)}
+dialog{max-height:calc(var(--visible-height,100dvh) * .88)}

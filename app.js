@@ -169,3 +169,42 @@ Aja nuolen kohdalta ulos, kun laatikko ja auto ovat samanväriset. Poistunutta a
 <p>Vihje näyttää seuraavan siirron. Ratkaisu alkaa alusta eikä kerrytä tuloksia. Alusta palauttaa tehtävän lähtötilanteeseen.</p>`)
 load(i)
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js')
+
+// Older touch browsers can still zoom on a second tap outside controls.
+let lastTap=null
+document.addEventListener('touchend',event=>{
+ const point=event.changedTouches[0]
+ const previous=lastTap
+ lastTap=null
+ if(!point||event.touches.length||event.target.closest('button'))return
+ const {clientX:x,clientY:y}=point
+ const time=event.timeStamp
+ if(previous&&time-previous.time<350&&Math.hypot(x-previous.x,y-previous.y)<32){
+  if(event.cancelable)event.preventDefault()
+ }else lastTap={x,y,time}
+},{passive:false,capture:true})
+
+let viewportFrame,settleTimer
+function fitViewport(){
+ cancelAnimationFrame(viewportFrame)
+ viewportFrame=requestAnimationFrame(()=>{
+  const view=window.visualViewport
+  if(document.hidden||view&&Math.abs(view.scale-1)>.01)return
+  const height=Math.floor(view?.height||window.innerHeight)
+  if(height>0)document.documentElement.style.setProperty('--visible-height',height+'px')
+ })
+}
+function restoreViewport(){
+ drag=null
+ lastTap=null
+ clearTimeout(settleTimer)
+ if(document.hidden)return
+ fitViewport()
+ // iOS can finish updating the viewport after the resume event.
+ settleTimer=setTimeout(fitViewport,400)
+}
+window.visualViewport?.addEventListener('resize',fitViewport)
+window.addEventListener('resize',fitViewport)
+for(const name of ['pageshow','focus','orientationchange'])window.addEventListener(name,restoreViewport)
+document.addEventListener('visibilitychange',restoreViewport)
+restoreViewport()
